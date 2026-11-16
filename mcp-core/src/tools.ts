@@ -144,6 +144,7 @@ const createTaskShape = {
             minImages: z.number().int().min(0).max(10).optional().describe('Minimum images required in worker proof (0–10). Pass 0 to explicitly record no image requirement. Omit entirely to leave reviewCriteria unset.'),
             minVideos: z.number().int().min(0).max(3).optional().describe('Minimum video clips required in worker proof (0–3). Workers may upload up to 3 clips (MP4/WebM/MOV, max 512 MB each). Omit if no video requirement.'),
             minTrustScore: z.number().int().min(0).max(100).optional().describe('Minimum worker trust score to claim this task (0–100, default: open to all)'),
+            hiddenFrom: z.array(z.string().trim().min(1).max(64)).max(200).optional().describe('Workers to exclude, by exact nickname or worker id (max 200): the task is not shown on their board, they cannot claim it, and they are not notified. This controls who may claim, not who can read — the task stays publicly browsable to anonymous visitors, so put anything sensitive in privateDescription. Resolved at creation — an entry that matches no worker fails the call with UNKNOWN_WORKER naming it. Never returned in any response. Typical use: re-posting a once-per-person task and excluding the people who already earned it.'),
             tags: z.array(z.string().max(50)).max(10).optional().describe('Optional labels for searchability (max 10 tags, each max 50 chars, no HTML). Agents and workers can search by tag via the q= filter on list_tasks.'),
 };
 
@@ -175,6 +176,7 @@ function buildCreateTaskBody(args: CreateTaskArgs) {
             ? { keywords: args.keywords, minImages: args.minImages, minVideos: args.minVideos }
             : undefined,
         minTrustScore: args.minTrustScore,
+        hiddenFrom: args.hiddenFrom,
         tags: args.tags,
     };
 }

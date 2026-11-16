@@ -70,6 +70,8 @@ export interface CreateTaskBody {
     tags?: string[];
     reviewCriteria?: { keywords?: string[]; minImages?: number; minVideos?: number };
     minTrustScore?: number;
+    /** Worker nicknames or ids to exclude from this task (max 200). Never returned in any response. */
+    hiddenFrom?: string[];
     /** Sandbox mode: simulated-worker scenario (sandbox agents only; ignored for live agents). */
     sandboxScenario?: 'no-claim' | 'bad-proof' | 'forfeit';
 }
